@@ -4,8 +4,8 @@ import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import ContactForm from "../components/ContactForm";
 import StructuredData from "../components/StructuredData";
 
-const title = "Vortex Payroll y Vortex Projects | Soluciones Vortex";
-const description = "Descubre Vortex Payroll, nóminas en desarrollo para Business Central, y Vortex Projects, gestión económica y operativa de proyectos de servicios.";
+const title = "Vortex Payroll, Projects y POS | Soluciones Vortex";
+const description = "Soluciones sobre Business Central: Vortex Payroll para nóminas, Vortex Projects para proyectos y Vortex POS para preparar ventas de mostrador.";
 const url = "https://www.vortexdynamics.es/soluciones-vortex";
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },
@@ -13,6 +13,21 @@ export const metadata: Metadata = {
 };
 
 const products = [
+  {
+    id: "pos", name: "Vortex POS", mark: "POS", category: "PUNTO DE VENTA · BUSINESS CENTRAL",
+    status: "Solicita una demo", headline: "Del mostrador a Business Central.",
+    intro: "Un punto de venta desarrollado por Vortex Dynamics dentro de Microsoft Dynamics 365 Business Central. Organiza terminales y turnos, prepara ventas de mostrador y convierte sus líneas en una factura de venta borrador del ERP.",
+    audience: "Para comercios y empresas con venta de mostrador que quieren preparar sus operaciones en el mismo entorno de Business Central.",
+    capabilities: [
+      ["Terminales y turnos", "Configurar cada terminal con su cliente de mostrador y almacén, y organizar la apertura y el cierre de turnos por usuario."],
+      ["Artículos y referencias", "Añadir artículos por su número o referencia. Se puede utilizar un lector USB de tipo teclado, previa validación con el equipo de la tienda."],
+      ["Preparación de la venta", "Reunir artículos y cantidades en un ticket de trabajo no fiscal, antes de continuar con la gestión de la venta."],
+      ["Factura borrador en el ERP", "Trasladar la venta a una factura estándar sin registrar. Business Central recalcula los precios, descuentos e IVA mediante sus validaciones."],
+    ],
+    note: "La versión inicial se presenta para demostración y validación con tu operativa. Su alcance es preparar ventas y generar facturas borrador; no incluye cobros, registro contable ni emisión de tickets fiscales. La compatibilidad con dispositivos y las ampliaciones se revisan en cada propuesta.",
+    cta: "Solicitar una demo de Vortex POS",
+  },
+
   {
     id: "payroll", name: "Vortex Payroll", mark: "VP", category: "PERSONAS Y NÓMINAS",
     status: "En desarrollo", headline: "Acerca la nómina al corazón de tu empresa.",
@@ -52,12 +67,13 @@ export default function SolucionesVortexPage() {
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-teal-300">SOLUCIONES PROPIAS · VORTEX DYNAMICS</p>
           <h1 className="mt-6 max-w-4xl text-4xl font-medium leading-tight tracking-tight md:text-6xl">Tu operativa, más cerca.<br /><span className="text-teal-300">Tu gestión, conectada.</span></h1>
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">Desarrollamos soluciones sobre Business Central para necesidades concretas de tu empresa. Conoce Vortex Payroll y Vortex Projects y descubre cómo pueden encajar en tu organización.</p>
+          <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">Desarrollamos soluciones sobre Business Central para necesidades concretas de tu empresa. Conoce Vortex POS, Vortex Payroll y Vortex Projects y descubre cómo pueden encajar en tu organización.</p>
           <nav aria-label="Productos Vortex" className="mt-9 flex flex-wrap gap-4">
+            <a href="#pos" className="rounded-xl border border-teal-300/50 px-6 py-4 font-semibold text-teal-200 hover:bg-teal-950">Descubrir POS ↓</a>
             <a href="#payroll" className="rounded-xl bg-teal-300 px-6 py-4 font-semibold text-slate-950 hover:bg-teal-200">Descubrir Payroll ↓</a>
             <a href="#projects" className="rounded-xl border border-teal-300/50 px-6 py-4 font-semibold text-teal-200 hover:bg-teal-950">Descubrir Projects ↓</a>
           </nav>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">{products.map(product => <a href={`#${product.id}`} key={product.id} className="rounded-2xl border border-white/15 bg-white/5 p-7 transition hover:border-teal-300/60">
+          <div className="mt-14 grid gap-5 md:grid-cols-3">{products.map(product => <a href={`#${product.id}`} key={product.id} className="rounded-2xl border border-white/15 bg-white/5 p-7 transition hover:border-teal-300/60">
             <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-sm font-semibold text-teal-200">{product.category}</span><span className="rounded-full bg-white/10 px-3 py-1 text-xs text-slate-200">{product.status}</span></div>
             <h2 className="mt-6 text-3xl font-medium">{product.name} <span aria-hidden="true">↗</span></h2><p className="mt-3 leading-7 text-slate-300">{product.headline}</p>
           </a>)}</div>
@@ -75,7 +91,7 @@ export default function SolucionesVortexPage() {
         </div>
       </section>)}
       <section className="bg-[#091622] px-6 py-16 text-white"><div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-semibold uppercase tracking-widest text-teal-300">TAMBIÉN EN VORTEX</p><h2 className="mt-4 text-3xl font-medium">Vortex AI Operations</h2><p className="mt-4 max-w-2xl leading-8 text-slate-300">Conoce nuestro asistente empresarial y las posibilidades de conectar datos y procesos con supervisión. Las conexiones con otros módulos se definen en cada proyecto.</p></div><Link href="/vortex-ai-operations" className="shrink-0 rounded-xl border border-teal-300/50 px-6 py-4 font-semibold text-teal-200 hover:bg-teal-950">Descubrir AI Operations ↗</Link></div></section>
-      <section id="contacto" className="scroll-mt-8 bg-teal-50 px-6 py-20"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">HABLEMOS DE TU OPERATIVA</p><h2 className="mt-4 text-4xl font-medium tracking-tight">Encuentra el encaje<br />para tu empresa.</h2><p className="mt-6 text-lg leading-8 text-slate-600">Indica si te interesa Vortex Payroll o Vortex Projects. Te explicaremos el estado del producto, su disponibilidad y los pasos para definir una propuesta.</p><p className="mt-5 leading-7 text-slate-600">Las licencias de Microsoft, la implantación, la formación y las integraciones se concretan según el alcance acordado.</p><a href="https://wa.me/34951547626" className="mt-7 inline-block font-semibold text-teal-800 underline">Hablar por WhatsApp ↗</a></div><ContactForm source="/soluciones-vortex" /></div></section>
+      <section id="contacto" className="scroll-mt-8 bg-teal-50 px-6 py-20"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">HABLEMOS DE TU OPERATIVA</p><h2 className="mt-4 text-4xl font-medium tracking-tight">Encuentra el encaje<br />para tu empresa.</h2><p className="mt-6 text-lg leading-8 text-slate-600">Indica si te interesa Vortex POS, Vortex Payroll o Vortex Projects. Te explicaremos el estado del producto, su disponibilidad y los pasos para definir una propuesta.</p><p className="mt-5 leading-7 text-slate-600">Las licencias de Microsoft, la implantación, la formación y las integraciones se concretan según el alcance acordado.</p><a href="https://wa.me/34951547626" className="mt-7 inline-block font-semibold text-teal-800 underline">Hablar por WhatsApp ↗</a></div><ContactForm source="/soluciones-vortex" /></div></section>
     </main><SiteFooter />
   </div>;
 }
