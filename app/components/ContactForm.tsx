@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { trackContactEvent } from "./analytics-events";
+import { formCopy } from "../lib/form-copy";
+import { localPath, type Locale } from "../lib/i18n";
 
 const fieldClass = "w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-600/15";
 
-export default function ContactForm({ interest = "", source = "/", variant = "default" }: { interest?: string; source?: string; variant?: "default" | "launch" }) {
+export default function ContactForm({ interest = "", source = "/", variant = "default", locale = "es" }: { interest?: string; source?: string; locale?: Locale; variant?: "default" | "launch" }) {
+  const t = formCopy[locale];
   const isLaunch = variant === "launch";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const submitting = useRef(false);
@@ -47,24 +50,25 @@ export default function ContactForm({ interest = "", source = "/", variant = "de
 
   return (
     <form action="https://formspree.io/f/xdabgonv" method="POST" onSubmit={submitContact} className="rounded-3xl border border-slate-100 bg-white p-6 text-slate-950 shadow-xl md:p-8">
+      <input type="hidden" name="language" value={locale} readOnly />
       <input type="hidden" name="source_page" value={source} readOnly />
       {["utm_source", "utm_medium", "utm_campaign", "referrer_domain"].map((name) => <input key={name} type="hidden" name={name} defaultValue="" />)}
       <div className="grid gap-4">
-        {!isLaunch ? <><div className="mb-2 rounded-2xl border border-teal-200 bg-teal-50 p-5"><p className="font-semibold">¿Prefieres elegir día y hora?</p><p className="mt-2 text-sm leading-6 text-slate-600">Reserva directamente una videollamada gratuita de 30 minutos.</p><Link href="/reservar" className="mt-3 inline-block font-semibold text-teal-800 underline underline-offset-4">Ver horarios y reservar ↗</Link></div>
-        <p className="text-sm font-semibold text-slate-600">O cuéntanos tu proyecto y te contactaremos</p></> : <input type="hidden" name="_subject" value="Interés en Vortex AI Operations" />}
-        <label className="text-sm font-medium">Nombre y empresa<input autoComplete="organization" type="text" name="name" required className={`mt-2 ${fieldClass}`} /></label>
-        <label className="text-sm font-medium">Email profesional<input autoComplete="email" type="email" name="email" required className={`mt-2 ${fieldClass}`} /></label>
-        <label className="text-sm font-medium">Teléfono (opcional)<input autoComplete="tel" type="tel" name="phone" className={`mt-2 ${fieldClass}`} /></label>
-        <label className="text-sm font-medium">¿Qué necesitas?
+        {!isLaunch ? <><div className="mb-2 rounded-2xl border border-teal-200 bg-teal-50 p-5"><p className="font-semibold">{t.schedule}</p><p className="mt-2 text-sm leading-6 text-slate-600">{t.video}</p><Link href={localPath(locale, "/reservar")} className="mt-3 inline-block font-semibold text-teal-800 underline underline-offset-4">{t.book}</Link></div>
+        <p className="text-sm font-semibold text-slate-600">{t.project}</p></> : <input type="hidden" name="_subject" value={t.subject} />}
+        <label className="text-sm font-medium">{t.name}<input autoComplete="organization" type="text" name="name" required className={`mt-2 ${fieldClass}`} /></label>
+        <label className="text-sm font-medium">{t.email}<input autoComplete="email" type="email" name="email" required className={`mt-2 ${fieldClass}`} /></label>
+        <label className="text-sm font-medium">{t.phone}<input autoComplete="tel" type="tel" name="phone" className={`mt-2 ${fieldClass}`} /></label>
+        <label className="text-sm font-medium">{t.need}
           <select name="interest" defaultValue={interest} required className={`mt-2 ${fieldClass}`}>
-            <option value="" disabled>Selecciona un servicio</option>
-            {["Vortex AI Operations", "Vortex Payroll", "Vortex Projects", "Vortex POS", "Vortex Document Management", "Implantar Business Central", "Implantar Dynamics 365 CRM", "Integrar CRM y Business Central", "Migrar desde otro ERP", "Automatización, Power Platform e IA", "Mejorar procesos y reporting", "Microsoft 365 y SharePoint", "Power Platform y automatización", "Power BI y Microsoft Fabric", "Microsoft Copilot e IA", "Azure y seguridad Microsoft", "Soporte o evolución"].map((value) => <option key={value} value={value}>{value}</option>)}
+            <option value="" disabled>{t.select}</option>
+            {formCopy.es.options.map((value, index) => <option key={value} value={value}>{t.options[index]}</option>)}
           </select>
         </label>
-        <label className="text-sm font-medium">{isLaunch ? "¿Qué tarea te gustaría simplificar? (opcional)" : "¿Qué te gustaría mejorar?"}<textarea name="message" required={!isLaunch} rows={4} placeholder={isLaunch ? "Qué herramientas utilizáis y qué necesidad os gustaría resolver" : "Qué sistema utilizas y qué proceso te gustaría resolver"} className={`mt-2 ${fieldClass}`} /></label>
-        <button type="submit" disabled={status === "sending" || status === "success"} className="disabled:cursor-not-allowed disabled:opacity-60 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">{status === "sending" ? "Enviando…" : status === "success" ? "Solicitud enviada" : isLaunch ? "Solicitar demostración" : "Solicitar diagnóstico gratuito"}</button>
-        <div aria-live="polite" role="status">{status === "success" ? <p className="text-sm font-medium text-teal-800">{isLaunch ? "Gracias. Hemos recibido tu interés en Vortex AI Operations. Te contactaremos para preparar una demostración." : "Gracias. Hemos recibido tu solicitud y te contactaremos para acordar el diagnóstico."}</p> : status === "error" ? <p className="text-sm text-red-700">No hemos podido confirmar el envío. Comprueba tu conexión e inténtalo de nuevo. También puedes escribir a <a className="underline" href="mailto:direccion-proyectos@vortexdynamics.es">direccion-proyectos@vortexdynamics.es</a> o llamar al <a className="underline" href="tel:+34951547626">951 547 626</a>.</p> : null}</div>
-        <p className="text-sm leading-6 text-slate-600">{isLaunch ? "Usaremos los datos que nos facilites para responder a tu solicitud de demostración. Sin compromiso." : "Sin compromiso. Te contactaremos para acordar una llamada de 30 minutos. Respuesta en menos de 24 horas laborables."}</p>
+        <label className="text-sm font-medium">{isLaunch ? t.task : t.improve}<textarea name="message" required={!isLaunch} rows={4} placeholder={t.placeholder} className={`mt-2 ${fieldClass}`} /></label>
+        <button type="submit" disabled={status === "sending" || status === "success"} className="disabled:cursor-not-allowed disabled:opacity-60 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">{status === "sending" ? t.sending : status === "success" ? t.sent : isLaunch ? t.demo : t.submit}</button>
+        <div aria-live="polite" role="status">{status === "success" ? <p className="text-sm font-medium text-teal-800">{isLaunch ? t.demoSuccess : t.success}</p> : status === "error" ? <p className="text-sm text-red-700">{t.error} <a className="underline" href="mailto:direccion-proyectos@vortexdynamics.es">direccion-proyectos@vortexdynamics.es</a> {t.or} <a className="underline" href="tel:+34951547626">951 547 626</a>.</p> : null}</div>
+        <p className="text-sm leading-6 text-slate-600">{isLaunch ? t.demoNote : t.note}</p>
       </div>
     </form>
   );

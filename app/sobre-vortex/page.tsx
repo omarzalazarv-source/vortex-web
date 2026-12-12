@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ const title = "Sobre Vortex | Consultoría Microsoft ERP y CRM";
 const description = "Conoce Vortex Dynamics: consultoría funcional de Business Central, CRM e integración del ecosistema Microsoft, con un equipo de profesionales sénior y 11 años de experiencia.";
 export const metadata: Metadata = {
   title, description,
-  alternates: { canonical: "https://www.vortexdynamics.es/sobre-vortex" },
+  alternates: { canonical: "https://www.vortexdynamics.es/sobre-vortex", languages: languageAlternates("/sobre-vortex") },
   openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/sobre-vortex", type: "website", locale: "es_ES" },
 };
 

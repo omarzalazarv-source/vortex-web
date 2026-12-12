@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
@@ -8,7 +9,7 @@ const title = "Document Management, POS, Payroll y Projects | Vortex";
 const description = "Soluciones Vortex para Business Central: Document Management, gestión documental y portal web; POS, Payroll y Projects. Solicita información y una demo.";
 const url = "https://www.vortexdynamics.es/soluciones-vortex";
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: url },
+  title, description, alternates: { canonical: url, languages: languageAlternates("/soluciones-vortex") },
   openGraph: { title, description, url, type: "website", locale: "es_ES", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Soluciones propias" }] },
 };
 

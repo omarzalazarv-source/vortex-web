@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
@@ -9,7 +10,7 @@ const title = "Vortex AI Operations | Asistente empresarial · Ya disponible";
 const description = "Asistente empresarial privado con integraciones a medida para Business Central, SAP, Odoo, Oracle, Sage, Salesforce CRM y Microsoft 365. Ya disponible.";
 const url = "https://www.vortexdynamics.es/vortex-ai-operations";
 export const metadata: Metadata = {
-  title, description, alternates: { canonical: url },
+  title, description, alternates: { canonical: url, languages: languageAlternates("/vortex-ai-operations") },
   openGraph: { title, description, url, type: "website", locale: "es_ES", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Vortex AI Operations" }] },
 };
 

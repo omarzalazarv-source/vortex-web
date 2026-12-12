@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import ServicePage, { type ServiceContent } from "../components/ServicePage";
 
@@ -5,7 +6,7 @@ const title = "Consultoría e implantación Business Central | Vortex Dynamics";
 const description = "Implantamos Microsoft Dynamics 365 Business Central y migramos desde NAV. Conecta finanzas, compras, ventas y almacén. Solicita tu diagnóstico gratuito.";
 export const metadata: Metadata = {
   title, description,
-  alternates: { canonical: "https://www.vortexdynamics.es/business-central" },
+  alternates: { canonical: "https://www.vortexdynamics.es/business-central", languages: languageAlternates("/business-central") },
   openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/business-central", type: "website", locale: "es_ES" },
 };
 const content: ServiceContent = {

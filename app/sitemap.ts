@@ -1,4 +1,5 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
+import { paths, locales, origin, localPath, languageAlternates } from './lib/i18n';
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/soluciones-vortex", "/vortex-ai-operations", "/reservar", "/sobre-vortex", "/servicios", "/business-central", "/migracion-nav-business-central", "/crm", "/noticias", "/microsoft-365", "/power-platform", "/power-bi-fabric", "/copilot-inteligencia-artificial", "/azure-seguridad"].map((path) => ({ url: `https://www.vortexdynamics.es${path}` }));
+  return paths.flatMap(path => locales.map(locale => ({ url: origin + localPath(locale, path || '/'), alternates: { languages: languageAlternates(path || '/') } })));
 }

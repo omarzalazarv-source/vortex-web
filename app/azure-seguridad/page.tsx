@@ -1,9 +1,10 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import ServicePage, { type ServiceContent } from "../components/ServicePage";
 
 const title = "Consultoría Azure y seguridad Microsoft | Vortex Dynamics";
 const description = "Consultoría cloud y seguridad Microsoft: Azure, Entra, Defender, Intune y Purview. Organiza identidades, dispositivos y protección de la información.";
-export const metadata: Metadata = { title, description, alternates: { canonical: "https://www.vortexdynamics.es/azure-seguridad" }, openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/azure-seguridad", type: "website", locale: "es_ES" } };
+export const metadata: Metadata = { title, description, alternates: { canonical: "https://www.vortexdynamics.es/azure-seguridad", languages: languageAlternates("/azure-seguridad") }, openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/azure-seguridad", type: "website", locale: "es_ES" } };
 
 const content: ServiceContent = {
   "label": "Microsoft Azure · Entra · Defender · Intune · Purview",

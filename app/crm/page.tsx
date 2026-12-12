@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import type { Metadata } from "next";
 import ServicePage, { type ServiceContent } from "../components/ServicePage";
 
@@ -5,7 +6,7 @@ const title = "Consultoría e implantación Dynamics 365 CRM | Vortex Dynamics";
 const description = "Implantamos Dynamics 365 CRM: Sales, Customer Service, Field Service y Customer Insights. Integra ventas, atención al cliente y Business Central.";
 export const metadata: Metadata = {
   title, description,
-  alternates: { canonical: "https://www.vortexdynamics.es/crm" },
+  alternates: { canonical: "https://www.vortexdynamics.es/crm", languages: languageAlternates("/crm") },
   openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/crm", type: "website", locale: "es_ES" },
 };
 const content: ServiceContent = {

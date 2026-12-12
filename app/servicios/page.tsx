@@ -1,3 +1,4 @@
+import { languageAlternates } from "../lib/i18n";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,7 +10,7 @@ const title = "Servicios Microsoft: ERP, CRM, Azure e IA | Vortex Dynamics";
 const description = "Consultoría, implantación e integración de Business Central, Dynamics 365 CRM, Microsoft 365, Power Platform, Power BI, Fabric, Copilot y Azure.";
 export const metadata: Metadata = {
   title, description,
-  alternates: { canonical: "https://www.vortexdynamics.es/servicios" },
+  alternates: { canonical: "https://www.vortexdynamics.es/servicios", languages: languageAlternates("/servicios") },
   openGraph: { images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Vortex Dynamics · Consultoría Microsoft" }], title, description, url: "https://www.vortexdynamics.es/servicios", type: "website", locale: "es_ES" },
 };
 

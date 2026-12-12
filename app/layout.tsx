@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { isLocale, navigation } from "./lib/i18n";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -33,17 +35,19 @@ export const metadata: Metadata = {
   description: "Consultoría e implantación de ERP, CRM y Power Platform para conectar los procesos de tu empresa.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const localeHeader = (await headers()).get("x-vortex-locale") || "es";
+  const locale = isLocale(localeHeader) ? localeHeader : "es";
   return (
     <html
-      lang="es"
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><StructuredData data={organization} />{children}<WebAnalytics />
+      <body className="min-h-full flex flex-col"><StructuredData data={{ ...organization, description: navigation[locale].footer }} />{children}<WebAnalytics />
         <Script id="google-analytics-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
