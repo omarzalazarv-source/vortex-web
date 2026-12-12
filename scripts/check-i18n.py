@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 BASE = sys.argv[1].rstrip('/')
 ORIGIN = 'https://www.vortexdynamics.es'
 LOCALES = ('es', 'en', 'pt', 'fr')
-PATHS = ('', '/soluciones-vortex', '/vortex-ai-operations', '/reservar', '/sobre-vortex', '/servicios', '/business-central', '/migracion-nav-business-central', '/crm', '/noticias', '/microsoft-365', '/power-platform', '/power-bi-fabric', '/copilot-inteligencia-artificial', '/azure-seguridad')
+PATHS = ('', '/vortex-document-management', '/vortex-pos', '/vortex-projects', '/vortex-payroll', '/soluciones-vortex', '/vortex-ai-operations', '/reservar', '/sobre-vortex', '/servicios', '/business-central', '/migracion-nav-business-central', '/crm', '/noticias', '/microsoft-365', '/power-platform', '/power-bi-fabric', '/copilot-inteligencia-artificial', '/azure-seguridad')
 
 class Page(HTMLParser):
     def __init__(self):
@@ -52,6 +52,9 @@ def check(item):
                 assert href == '/' + locale or href.startswith('/' + locale + '/'), (target, href)
     if path == '/soluciones-vortex':
         assert {'document-management', 'pos', 'payroll', 'projects'}.issubset(page.ids), target
+    assert not any('wa.me' in href or 'api.whatsapp' in href for href in page.hrefs), target
+    if path.startswith('/vortex-') and path != '/vortex-ai-operations':
+        assert any(x.get('name') == 'interest' for x in page.inputs) or 'name="interest"' in html, target
     if path == '/vortex-ai-operations':
         assert 'https://ai.vortexdynamics.es' not in page.hrefs, target
     return target
@@ -60,7 +63,7 @@ with ThreadPoolExecutor(max_workers=5) as pool:
     checked = list(pool.map(check, [(locale, path) for locale in LOCALES for path in PATHS]))
 with urllib.request.urlopen(BASE + '/sitemap.xml', timeout=40) as response:
     root = ET.fromstring(response.read())
-assert len(root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')) == 60
+assert len(root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')) == len(PATHS) * len(LOCALES)
 for path in ('/de', '/en/missing-page', '/fr/servicios/extra'):
     try:
         urllib.request.urlopen(BASE + path, timeout=40)

@@ -8,7 +8,7 @@ import { localPath, type Locale } from "../lib/i18n";
 
 const fieldClass = "w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-slate-950 outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-600/15";
 
-export default function ContactForm({ interest = "", source = "/", variant = "default", locale = "es" }: { interest?: string; source?: string; locale?: Locale; variant?: "default" | "launch" }) {
+export default function ContactForm({ interest = "", source = "/", variant = "default", locale = "es", submitLabel }: { interest?: string; source?: string; submitLabel?: string; locale?: Locale; variant?: "default" | "launch" }) {
   const t = formCopy[locale];
   const isLaunch = variant === "launch";
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -66,7 +66,7 @@ export default function ContactForm({ interest = "", source = "/", variant = "de
           </select>
         </label>
         <label className="text-sm font-medium">{isLaunch ? t.task : t.improve}<textarea name="message" required={!isLaunch} rows={4} placeholder={t.placeholder} className={`mt-2 ${fieldClass}`} /></label>
-        <button type="submit" disabled={status === "sending" || status === "success"} className="disabled:cursor-not-allowed disabled:opacity-60 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">{status === "sending" ? t.sending : status === "success" ? t.sent : isLaunch ? t.demo : t.submit}</button>
+        <button type="submit" disabled={status === "sending" || status === "success"} className="disabled:cursor-not-allowed disabled:opacity-60 rounded-2xl bg-teal-700 px-6 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600">{status === "sending" ? t.sending : status === "success" ? t.sent : submitLabel || (isLaunch ? t.demo : t.submit)}</button>
         <div aria-live="polite" role="status">{status === "success" ? <p className="text-sm font-medium text-teal-800">{isLaunch ? t.demoSuccess : t.success}</p> : status === "error" ? <p className="text-sm text-red-700">{t.error} <a className="underline" href="mailto:direccion-proyectos@vortexdynamics.es">direccion-proyectos@vortexdynamics.es</a> {t.or} <a className="underline" href="tel:+34951547626">951 547 626</a>.</p> : null}</div>
         <p className="text-sm leading-6 text-slate-600">{isLaunch ? t.demoNote : t.note}</p>
       </div>

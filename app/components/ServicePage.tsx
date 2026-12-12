@@ -27,7 +27,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
           { "@type": "BreadcrumbList", itemListElement: breadcrumbs.map((item,i)=>({ "@type": "ListItem", position: i+1, ...item })) },
         ] }} />
         <nav aria-label="Ruta de navegación" className="mx-auto flex max-w-7xl flex-wrap gap-2 px-6 py-5 text-sm text-slate-600"><Link href="/" className="underline underline-offset-4">Inicio</Link><span aria-hidden="true">/</span><Link href="/servicios" className="underline underline-offset-4">Servicios Microsoft</Link><span aria-hidden="true">/</span><span aria-current="page">{content.label}</span></nav>
-        <section className="bg-gradient-to-br from-teal-50 via-white to-cyan-50 px-6 py-16 md:py-24">
+        <section className="premium-light-hero px-6 py-16 md:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">{content.label}</p>
@@ -42,7 +42,7 @@ export default function ServicePage({ content }: { content: ServiceContent }) {
             </aside>
           </div>
         </section>
-        <section className="mx-auto max-w-7xl px-6 py-20" aria-labelledby="alcance">
+        <section className="premium-section service-details" aria-labelledby="alcance">
           <h2 id="alcance" className="text-3xl font-semibold">Qué podemos hacer por tu empresa</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{content.capabilities.map((item) => <article key={item.title} className="rounded-3xl border border-slate-200 p-7"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-4 leading-7 text-slate-600">{item.text}</p></article>)}</div>
         </section>

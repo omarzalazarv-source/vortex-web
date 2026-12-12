@@ -1,15 +1,20 @@
-import Link from "next/link";
-
-export default function VortexProducts() {
-  return <section id="soluciones-vortex" aria-labelledby="productos-vortex-titulo" className="bg-teal-50 px-6 py-20 text-slate-950">
-    <div className="mx-auto max-w-7xl">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-teal-700">DESARROLLO PROPIO · SOBRE BUSINESS CENTRAL</p><h2 id="productos-vortex-titulo" className="mt-4 text-3xl font-medium tracking-tight md:text-4xl">Soluciones Vortex.<br />Pensadas para tu operativa.</h2></div><Link href="/soluciones-vortex" className="font-semibold text-teal-800 underline underline-offset-4">Conocer los productos ↗</Link></div>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <article className="rounded-3xl border border-teal-100 bg-white p-7 md:p-9"><span className="text-xs font-semibold uppercase tracking-widest text-teal-700">Solicita una demo · Gestión documental</span><h3 className="mt-4 text-3xl font-medium">Vortex Document Management</h3><p className="mt-5 leading-8 text-slate-600">Conecta los documentos con clientes, ventas y producción. Acceso contextual desde Business Central y portal web según permisos, con repositorio y conectores definidos para tu empresa.</p><Link href="/soluciones-vortex#document-management" className="mt-6 inline-block font-semibold text-teal-800 underline underline-offset-4">Descubrir Document Management ↗</Link></article>
-        <article className="rounded-3xl border border-teal-100 bg-white p-7 md:p-9"><span className="text-xs font-semibold uppercase tracking-widest text-teal-700">Solicita una demo · Punto de venta</span><h3 className="mt-4 text-3xl font-medium">Vortex POS</h3><p className="mt-5 leading-8 text-slate-600">Prepara ventas de mostrador dentro de Business Central: terminales, turnos, artículos y generación de facturas borrador en el ERP.</p><Link href="/soluciones-vortex#pos" className="mt-6 inline-block font-semibold text-teal-800 underline underline-offset-4">Descubrir Vortex POS ↗</Link></article>
-        <article className="rounded-3xl border border-teal-100 bg-white p-7 md:p-9"><span className="text-xs font-semibold uppercase tracking-widest text-teal-700">En desarrollo · Nóminas</span><h3 className="mt-4 text-3xl font-medium">Vortex Payroll</h3><p className="mt-5 leading-8 text-slate-600">Gestión salarial para España en desarrollo sobre Business Central. Una propuesta para conectar la información de nóminas con la gestión de tu empresa.</p><Link href="/soluciones-vortex#payroll" className="mt-6 inline-block font-semibold text-teal-800 underline underline-offset-4">Descubrir Vortex Payroll ↗</Link></article>
-        <article className="rounded-3xl border border-teal-100 bg-white p-7 md:p-9"><span className="text-xs font-semibold uppercase tracking-widest text-teal-700">Consulta disponibilidad · Proyectos</span><h3 className="mt-4 text-3xl font-medium">Vortex Projects</h3><p className="mt-5 leading-8 text-slate-600">Gestión económica y operativa de proyectos de servicios sobre Business Central. Ofertas, horas, costes y avance con un alcance adaptado a tu empresa.</p><Link href="/soluciones-vortex#projects" className="mt-6 inline-block font-semibold text-teal-800 underline underline-offset-4">Descubrir Vortex Projects ↗</Link></article>
-      </div>
-    </div>
-  </section>;
+import Link from 'next/link';
+import ProductGlyph from './ProductGlyph';
+import { internationalContent } from '../lib/international-content';
+import { vortexProducts, productRoutes } from '../lib/vortex-products';
+import { localPath, type Locale } from '../lib/i18n';
+const copy = {
+  es: { kicker: 'SOLUCIONES PROPIAS · VORTEX DYNAMICS', title: 'Diseñadas para tu empresa.\nConectadas con tu futuro.', all: 'Explorar productos', ai: 'INTELIGENCIA ARTIFICIAL · YA DISPONIBLE', intro: 'Tu asistente empresarial privado, conectado con tu negocio. Información accesible, menos trabajo administrativo y procesos con supervisión.', discover: 'Conocer la solución', status: 'Solicita una demo', dev: 'En desarrollo' },
+  en: { kicker: 'OUR OWN SOLUTIONS · VORTEX DYNAMICS', title: 'Built for your business.\nConnected to your future.', all: 'Explore products', ai: 'ARTIFICIAL INTELLIGENCE · NOW AVAILABLE', intro: 'Your private business assistant, connected to your operations. Accessible information, less administrative work and supervised processes.', discover: 'Discover the solution', status: 'Request a demo', dev: 'In development' },
+  pt: { kicker: 'SOLUÇÕES PRÓPRIAS · VORTEX DYNAMICS', title: 'Pensadas para a sua empresa.\nLigadas ao seu futuro.', all: 'Explorar produtos', ai: 'INTELIGÊNCIA ARTIFICIAL · JÁ DISPONÍVEL', intro: 'O seu assistente empresarial privado, ligado ao seu negócio. Informação acessível, menos trabalho administrativo e processos supervisionados.', discover: 'Conhecer a solução', status: 'Pedir uma demonstração', dev: 'Em desenvolvimento' },
+  fr: { kicker: 'NOS SOLUTIONS · VORTEX DYNAMICS', title: 'Pensées pour votre entreprise.\nConnectées à votre avenir.', all: 'Découvrir les produits', ai: 'INTELLIGENCE ARTIFICIELLE · DISPONIBLE', intro: 'Votre assistant d’entreprise privé, connecté à vos opérations. Une information accessible, moins de tâches administratives et des processus supervisés.', discover: 'Découvrir la solution', status: 'Demander une démo', dev: 'En développement' },
+};
+export default function VortexProducts({ locale = 'es' }: { locale?: Locale }) {
+  const t = copy[locale]; const href = (path: string) => localPath(locale,path);
+  const products = locale === 'es' ? vortexProducts.map(p=>({id:p.id,name:p.name,intro:p.intro})) : internationalContent[locale].products;
+  return <section id="soluciones-vortex" aria-labelledby="productos-vortex-titulo" className="product-suite"><div className="premium-section">
+    <div className="premium-heading"><div><p className="premium-kicker">{t.kicker}</p><h2 id="productos-vortex-titulo">{t.title.split('\n').map((line,i)=><span key={line}>{i ? <br /> : null}{line}</span>)}</h2></div><Link href={href('/soluciones-vortex')}>{t.all} ↗</Link></div>
+    <article className="product-feature"><div><span className="premium-kicker">{t.ai}</span><h3>Vortex AI<br />Operations</h3><p>{t.intro}</p><Link href={href('/vortex-ai-operations')}>{t.discover}<span aria-hidden="true">↗</span></Link></div><ProductGlyph kind="ai" /></article>
+    <div className="product-grid">{products.map(product=><article key={product.id} className="product-tile"><div><small>{product.id === 'payroll' ? t.dev : t.status}</small><h3>{product.name}</h3><p>{product.intro}</p><Link href={href(productRoutes[product.id])}>{t.discover} ↗</Link></div><ProductGlyph kind={product.id} /></article>)}</div>
+  </div></section>;
 }

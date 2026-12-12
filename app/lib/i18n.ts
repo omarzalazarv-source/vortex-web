@@ -1,7 +1,7 @@
 export const locales = ['es', 'en', 'pt', 'fr'] as const;
 export type Locale = typeof locales[number];
 export type ForeignLocale = Exclude<Locale, 'es'>;
-export const paths = ['', '/soluciones-vortex', '/vortex-ai-operations', '/reservar', '/sobre-vortex', '/servicios', '/business-central', '/migracion-nav-business-central', '/crm', '/noticias', '/microsoft-365', '/power-platform', '/power-bi-fabric', '/copilot-inteligencia-artificial', '/azure-seguridad'] as const;
+export const paths = ['', '/vortex-document-management', '/vortex-pos', '/vortex-projects', '/vortex-payroll', '/soluciones-vortex', '/vortex-ai-operations', '/reservar', '/sobre-vortex', '/servicios', '/business-central', '/migracion-nav-business-central', '/crm', '/noticias', '/microsoft-365', '/power-platform', '/power-bi-fabric', '/copilot-inteligencia-artificial', '/azure-seguridad'] as const;
 export const origin = 'https://www.vortexdynamics.es';
 export function isLocale(value: string): value is Locale { return locales.some(l => l === value); }
 export function stripLocale(path: string) { return path.replace(/^\/(es|en|pt|fr)(?=\/|$)/, '') || '/'; }

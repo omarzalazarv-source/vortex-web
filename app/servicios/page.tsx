@@ -19,7 +19,7 @@ export default function ServiciosPage() {
     <div className="min-h-screen bg-white text-slate-950">
       <SiteHeader contactHref="#diagnostico" />
       <main id="contenido">
-        <section className="bg-gradient-to-br from-teal-50 via-white to-cyan-50 px-6 py-20"><div className="mx-auto max-w-7xl">
+        <section className="premium-light-hero px-6 py-20"><div className="mx-auto max-w-7xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">El ecosistema Microsoft, conectado</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-tight md:text-6xl">Tecnología que conecta cada área de tu empresa.</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-600">En Vortex Dynamics unimos ERP, CRM, productividad, automatización, datos, inteligencia artificial y nube. Te acompañamos desde la consultoría y la implantación hasta la integración, formación y soporte.</p>

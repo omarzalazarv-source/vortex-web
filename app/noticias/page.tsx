@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function NoticiasPage() {
   return (
-    <><SiteHeader /><main id="contenido" className="min-h-screen bg-slate-50 px-6 py-16 text-slate-950 md:py-24">
+    <><SiteHeader /><main id="contenido" className="premium-news min-h-screen bg-slate-50 px-6 py-16 text-slate-950 md:py-24">
       <div className="mx-auto max-w-4xl">
         <nav aria-label="Ruta de navegación" className="mb-10 text-sm text-slate-600">
           <Link href="/" className="font-medium text-teal-700 hover:underline">Vortex Dynamics</Link>

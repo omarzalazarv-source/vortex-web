@@ -15,7 +15,7 @@ export default function ReservarPage() {
   return <div className="min-h-screen bg-white text-slate-950">
     <SiteHeader />
     <main id="contenido">
-      <section className="bg-[#091622] px-6 py-16 text-white md:py-24">
+      <section className="premium-hero px-6 py-16 text-white md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div><p className="text-xs font-semibold uppercase tracking-[.2em] text-teal-300">El primer paso, en tu agenda</p><h1 className="mt-5 text-4xl font-medium leading-tight tracking-tight md:text-6xl">30 minutos para<br /><span className="text-teal-300">entender tu próximo paso.</span></h1><p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">Cuéntanos qué proceso quieres mejorar y qué herramientas utilizas. Te orientamos sobre las soluciones Microsoft que podrían encajar y cómo empezar por lo que más necesita tu empresa.</p><p className="mt-6 text-sm text-teal-200">Diagnóstico inicial gratuito · Sin compromiso</p></div>
           <aside aria-labelledby="reserva-titulo" className="rounded-3xl border border-white/15 bg-white p-8 text-slate-950 md:p-10">
