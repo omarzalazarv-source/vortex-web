@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 
 BASE = sys.argv[1].rstrip('/')
 ORIGIN = 'https://www.vortexdynamics.es'
-LOCALES = ('es', 'en', 'pt', 'fr')
+LOCALES = ('es', 'en', 'pt', 'fr', 'lt')
 PATHS = ('', '/vortex-document-management', '/vortex-pos', '/vortex-projects', '/vortex-payroll', '/soluciones-vortex', '/vortex-ai-operations', '/reservar', '/sobre-vortex', '/servicios', '/business-central', '/migracion-nav-business-central', '/crm', '/noticias', '/microsoft-365', '/power-platform', '/power-bi-fabric', '/copilot-inteligencia-artificial', '/azure-seguridad')
 
 class Page(HTMLParser):
@@ -41,6 +41,10 @@ def check(item):
     for language in LOCALES:
         assert alternates.get(language, '').rstrip('/') == (ORIGIN + route(language, path)).rstrip('/'), (target, language, alternates)
         assert route(language, path) in page.hrefs, (target, 'language switch', language)
+    if locale == 'lt':
+        assert 'Lietuvių' in html and 'Pereiti prie turinio' in html, target
+        assert 'lt_LT' in html and 'Registruotis konsultacijai' in html, target
+        assert page.forms and 'Darbo el. paštas' in html, target
     if page.forms:
         assert any(x.get('name') == 'language' and x.get('value') == locale for x in page.inputs), target
         assert page.forms[0]['action'] == 'https://formspree.io/f/xdabgonv', target
@@ -64,7 +68,7 @@ with ThreadPoolExecutor(max_workers=5) as pool:
 with urllib.request.urlopen(BASE + '/sitemap.xml', timeout=40) as response:
     root = ET.fromstring(response.read())
 assert len(root.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url')) == len(PATHS) * len(LOCALES)
-for path in ('/de', '/en/missing-page', '/fr/servicios/extra'):
+for path in ('/lt/neegzistuoja', '/lt/crm/extra', '/de', '/en/missing-page', '/fr/servicios/extra'):
     try:
         urllib.request.urlopen(BASE + path, timeout=40)
     except urllib.error.HTTPError as error:

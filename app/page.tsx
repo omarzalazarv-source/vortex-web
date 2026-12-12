@@ -1,6 +1,5 @@
 import { languageAlternates } from "./lib/i18n";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "./components/ContactForm";
 import VortexProducts from "./components/VortexProducts";
@@ -35,33 +34,21 @@ export default function Home() {
   return <div className={styles.home}>
     <SiteHeader />
     <main id="contenido">
-      <section className={styles.hero} id="inicio">
-        <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}><span /> CONECTAMOS EL ECOSISTEMA MICROSOFT</p>
-            <h1>Tecnología<br />conectada.<br /><em>Empresas<br />que avanzan.</em></h1>
-            <p className={styles.intro}>Unimos tus procesos, tus equipos y tus datos con soluciones Microsoft. De la gestión diaria a tu próximo paso.</p>
-            <div className={styles.actions}><a className={styles.primary} href="/servicios">Explorar soluciones <span aria-hidden="true">↗</span></a><Link className={styles.textLink} href="/reservar">Solicitar una demo <span aria-hidden="true">→</span></Link></div>
-            <p className={styles.heroNote}>Diagnóstico gratuito de 30 minutos <span>·</span> Sin compromiso</p>
-          </div>
-          <div className={styles.mapWrap}><EcosystemMap /></div>
-        </div>
-        <div className={styles.trustBar}><div><Image src="/microsoft-partner.jpg" alt="Microsoft Partner" width={155} height={62} className={styles.partner}/><span className={styles.trustDivider}/><p>Consultoría · Implantación · Integración · Formación y soporte</p><Link href="/sobre-vortex">Conoce Vortex <span aria-hidden="true">↗</span></Link></div></div>
-      </section>
+      <EcosystemMap />
       <VortexProducts />
       <section className={styles.section} id="necesidades">
         <div className={styles.sectionHeading}><div><p className={styles.kicker}>EMPEZAMOS POR TU NEGOCIO</p><h2>¿Qué quieres<br />hacer mejor?</h2></div><p>La tecnología empieza a aportar valor cuando resuelve lo que de verdad necesitas.</p></div>
-        <div className={styles.needs}>{needs.map(item=><Link className={styles.needCard} key={item.no} href={item.href}><span className={styles.number}>{item.no} <span aria-hidden="true">↗</span></span><h3>{item.title}</h3><p>{item.text}</p><strong>{item.label} <span aria-hidden="true">→</span></strong></Link>)}</div>
+        <div className={styles.needs}>{needs.map(item=><Link className={styles.needCard} key={item.no} href={item.href}><span className={styles.number}>{item.no} <span aria-hidden="true" className="vx-arrow" /></span><h3>{item.title}</h3><p>{item.text}</p><strong>{item.label} <span aria-hidden="true">→</span></strong></Link>)}</div>
       </section>
       <section className={styles.solutionsSection} id="servicios"><div className={styles.section}>
-        <div className={styles.sectionHeading}><div><p className={styles.kicker}>SOLUCIONES QUE TRABAJAN JUNTAS</p><h2>Un ecosistema.<br />Muchas posibilidades.</h2></div><Link className={styles.outlineLink} href="/servicios">Todos los servicios <span aria-hidden="true">↗</span></Link></div>
-        <div className={styles.serviceGrid}>{services.map(([no,title,product,text,href])=><Link href={href} key={no} id={no === "01" ? "business-central" : no === "02" ? "crm" : undefined} className={styles.serviceCard}><div><span className={styles.number}>{no}</span><span aria-hidden="true">↗</span></div><p className={styles.product}>{product}</p><h3>{title}</h3><p>{text}</p></Link>)}<div className={styles.connectCard}><span aria-hidden="true">↗</span><h3>El valor está<br />en conectarlo.</h3><p>Diseñamos las integraciones que dan continuidad a tus procesos.</p><a href="#contacto">Cuéntanos tu idea →</a></div></div>
+        <div className={styles.sectionHeading}><div><p className={styles.kicker}>SOLUCIONES QUE TRABAJAN JUNTAS</p><h2>Un ecosistema.<br />Muchas posibilidades.</h2></div><Link className={styles.outlineLink} href="/servicios">Todos los servicios <span aria-hidden="true" className="vx-arrow" /></Link></div>
+        <div className={styles.serviceGrid}>{services.map(([no,title,product,text,href])=><Link href={href} key={no} id={no === "01" ? "business-central" : no === "02" ? "crm" : undefined} className={styles.serviceCard}><div><span className={styles.number}>{no}</span><span aria-hidden="true" className="vx-arrow" /></div><p className={styles.product}>{product}</p><h3>{title}</h3><p>{text}</p></Link>)}<div className={styles.connectCard}><span aria-hidden="true" className="vx-arrow" /><h3>El valor está<br />en conectarlo.</h3><p>Diseñamos las integraciones que dan continuidad a tus procesos.</p><a href="#contacto">Cuéntanos tu idea →</a></div></div>
       </div></section>
       <section className={styles.journeys} id="integraciones"><div className={styles.section}><p className={styles.eyebrow}>DEL PROCESO A LA SOLUCIÓN</p><h2>Que la información avance.<br /><em>Y tu negocio también.</em></h2><div className={styles.journeyGrid}>
         {[["Del contacto a la factura","CRM → Business Central","Da continuidad a la oportunidad comercial y su gestión administrativa."],["Del pedido al almacén","Ventas → Operaciones","Conecta el pedido con compras, inventario y preparación de la entrega."],["Del dato a la decisión","Business Central → Power BI","Transforma la información operativa en indicadores para tu equipo."]].map(([title,path,text])=><article key={title}><p>{path}</p><h3>{title}</h3><span>{text}</span></article>)}
       </div><p className={styles.journeyNote}>El alcance, las licencias y las integraciones se definen según las necesidades de cada proyecto.</p></div></section>
       <section className={styles.section} id="metodo"><div className={styles.sectionHeading}><div><p className={styles.kicker}>CONTIGO EN CADA PASO</p><h2>Un método claro.<br />Un equipo a tu lado.</h2></div><p>De entender el problema a poner la solución en marcha, con prioridades y entregables acordados.</p></div><ol className={styles.steps}>{[["Escuchamos","Requisitos priorizados y mapa de tus procesos."],["Diseñamos","Propuesta funcional, alcance y fases definidas."],["Conectamos","Configuración, migración e integraciones probadas."],["Acompañamos","Formación, arranque y evolución de la solución."]].map(([title,text],i)=><li key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol></section>
-      <section className={styles.press} id="noticias"><div><p className={styles.kicker}>VORTEX EN LOS MEDIOS</p><h2>Una forma de entender<br />la transformación digital.</h2><p>El Diario de Andalucía presenta nuestro enfoque de consultoría e implantación de Business Central.</p><Link href="/noticias">Leer la publicación <span aria-hidden="true">↗</span></Link></div><aside><span>EL DIARIO</span><strong>DE ANDALUCÍA</strong><small>PUBLICACIÓN · 22 JUL 2026</small></aside></section>
+      <section className={styles.press} id="noticias"><div><p className={styles.kicker}>VORTEX EN LOS MEDIOS</p><h2>Una forma de entender<br />la transformación digital.</h2><p>El Diario de Andalucía presenta nuestro enfoque de consultoría e implantación de Business Central.</p><Link href="/noticias">Leer la publicación <span aria-hidden="true" className="vx-arrow" /></Link></div><aside><span>EL DIARIO</span><strong>DE ANDALUCÍA</strong><small>PUBLICACIÓN · 22 JUL 2026</small></aside></section>
       <section className={styles.contactSection} id="contacto"><div className={styles.contactInner}><div><p className={styles.kicker}>EL SIGUIENTE PASO ES UNA CONVERSACIÓN</p><h2>Cuéntanos qué<br />frena tu negocio.</h2><p>En 30 minutos revisamos tu situación y te orientamos sobre las soluciones que podrían encajar. Después acordamos cómo avanzar.</p><ul><li>Diagnóstico inicial gratuito.</li><li>Sin compromiso.</li><li>Respuesta en menos de 24 horas laborables.</li></ul></div><ContactForm /></div></section>
     </main>
     <SiteFooter />

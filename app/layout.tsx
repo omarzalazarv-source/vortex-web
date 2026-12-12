@@ -9,7 +9,7 @@ import WebAnalytics from "./components/WebAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({

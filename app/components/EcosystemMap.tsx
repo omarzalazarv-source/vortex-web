@@ -1,18 +1,60 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { Newsreader } from 'next/font/google';
 import { localPath, type Locale } from '../lib/i18n';
+import { internationalContent } from '../lib/international-content';
 import styles from './EcosystemMap.module.css';
+
+const editorial = Newsreader({
+  weight: '400', style: 'italic', subsets: ['latin', 'latin-ext'], display: 'swap',
+});
 const nodes = [
-  ['Business Central', '/business-central', 'BC', 50, 8], ['Dynamics 365 CRM', '/crm', 'CRM', 18, 30],
-  ['Microsoft 365', '/microsoft-365', '365', 82, 30], ['Power Platform', '/power-platform', 'PP', 17, 66],
-  ['Power BI · Fabric', '/power-bi-fabric', 'BI', 83, 66], ['Microsoft Copilot', '/copilot-inteligencia-artificial', 'AI', 32, 92], ['Azure', '/azure-seguridad', 'AZ', 70, 92],
+  ['Business Central', '/business-central'], ['Dynamics 365 CRM', '/crm'],
+  ['Microsoft 365', '/microsoft-365'], ['Power Platform', '/power-platform'],
+  ['Power BI · Fabric', '/power-bi-fabric'], ['Microsoft Copilot', '/copilot-inteligencia-artificial'],
+  ['Azure', '/azure-seguridad'],
 ] as const;
-const labels = { es: 'EL ECOSISTEMA, CONECTADO', en: 'THE ECOSYSTEM, CONNECTED', pt: 'O ECOSSISTEMA, LIGADO', fr: 'UN ÉCOSYSTÈME CONNECTÉ' };
+const labels = {
+  es: { eyebrow: 'Consultoría Microsoft', demo: 'Solicitar una demo', solutions: 'Explorar soluciones', note: 'Diagnóstico gratuito de 30 minutos', extra: 'Sin compromiso', ecosystem: 'Ecosistema Microsoft' },
+  en: { eyebrow: 'Microsoft consulting', demo: 'Request a demo', solutions: 'Explore solutions', note: 'Free 30-minute consultation', extra: 'No obligation', ecosystem: 'Microsoft ecosystem' },
+  pt: { eyebrow: 'Consultoria Microsoft', demo: 'Pedir uma demonstração', solutions: 'Explorar soluções', note: 'Diagnóstico gratuito de 30 minutos', extra: 'Sem compromisso', ecosystem: 'Ecossistema Microsoft' },
+  fr: { eyebrow: 'Conseil Microsoft', demo: 'Demander une démo', solutions: 'Voir les solutions', note: 'Diagnostic gratuit de 30 minutes', extra: 'Sans engagement', ecosystem: 'Écosystème Microsoft' },
+  lt: { eyebrow: '„Microsoft“ sprendimų konsultacijos', demo: 'Užsisakyti demonstraciją', solutions: 'Mūsų sprendimai', note: 'Nemokama 30 min. konsultacija', extra: 'Jokių įsipareigojimų', ecosystem: '„Microsoft“ ekosistema' },
+};
+
 export default function EcosystemMap({ locale = 'es' }: { locale?: Locale }) {
-  return <div className={styles.wrap}><div className={styles.top}><span className={styles.dot} />VORTEX DYNAMICS<span>01 / 07</span></div><div className={styles.map}>
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className={styles.lines} aria-hidden="true"><circle cx="50" cy="50" r="31" /><circle cx="50" cy="50" r="41" />{nodes.map(([name,,,x,y]) => <path key={name} d={`M50 50 L${x} ${y}`} />)}</svg>
-    <div className={styles.core}><Image src="/icon.png" width={90} height={90} priority alt="Vortex Dynamics" /><span>VORTEX</span></div>
-    {nodes.map(([name, path, mark, x, y]) => <Link href={localPath(locale,path)} key={path} className={styles.node} style={{'--x':`${x}%`,'--y':`${y}%`} as CSSProperties}><span>{mark}</span><strong>{name}</strong><b aria-hidden="true">↗</b></Link>)}
-  </div><div className={styles.bottom}><span>{labels[locale]}</span><span aria-hidden="true">↗</span></div></div>;
+  const t = labels[locale];
+  const home = locale === 'es' ? {
+    title: 'Tecnología conectada. Empresas que avanzan.',
+    intro: 'Conectamos tus procesos, equipos y datos con Business Central, Dynamics 365 CRM e inteligencia artificial.',
+  } : internationalContent[locale].pages[''];
+  const [lead, accent] = home.title.split('. ');
+  const href = (path: string) => localPath(locale, path);
+  return <>
+    <section className={styles.hero} id="inicio">
+      <div className={styles.scene}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}>{t.eyebrow}</p>
+          <h1>{lead}. <em className={editorial.className}>{accent}</em></h1>
+          <p className={styles.intro}>{home.intro}</p>
+          <div className={styles.actions}>
+            <Link href={href('/servicios')} className={styles.primary}>{t.solutions}<span aria-hidden="true" /></Link>
+            <Link href={href('/reservar')} className={styles.secondary}>{t.demo}<span aria-hidden="true" /></Link>
+          </div>
+          <p className={styles.note}>{t.note} <span>·</span> {t.extra}</p>
+        </div>
+        <div aria-hidden="true" className={styles.art}>
+          <Image unoptimized src="/vortex-orbit.svg" alt="" width={800} height={720} preload />
+        </div>
+      </div>
+    </section>
+    <div className={styles.directory}>
+      <nav aria-label={t.ecosystem}>
+        <Link className={styles.partner} href={href('/sobre-vortex')}>
+          <Image src="/microsoft-partner.jpg" alt="Microsoft Partner" width={155} height={62} />
+        </Link>
+        {nodes.map(([name, path]) => <Link href={href(path)} key={path}>{name}</Link>)}
+      </nav>
+    </div>
+  </>;
 }

@@ -1,8 +1,51 @@
+const icons: Record<string, React.ReactNode> = {
+  'document-management': <>
+    <path d="M-25 -34H9L25 -18V34H-25Z M9 -34V-18H25" />
+    <path d="M-13 -6H12 M-13 5H6 M-13 16H-2 M9 17L15 23L32 6" />
+  </>,
+  pos: <>
+    <rect x="-36" y="-28" width="72" height="46" rx="5" />
+    <path d="M-10 18V29M10 18V29M-22 29H22M-25 -16H-4M-25 -6H-12M-25 5H-4" />
+    <rect x="7" y="-17" width="18" height="23" rx="2" />
+  </>,
+  payroll: <>
+    <rect x="-35" y="-26" width="70" height="52" rx="5" />
+    <circle cx="-14" cy="-7" r="7" />
+    <path d="M-25 13C-25 -1 -3 -1 -3 13M5 -12H24 M5 0H19 M5 12H24" />
+  </>,
+  projects: <>
+    <rect x="-36" y="-27" width="72" height="54" rx="5" />
+    <path d="M-24 -13H-7M-10 0H18M-21 13H5" />
+    <circle cx="-4" cy="-13" r="3" /><circle cx="21" cy="0" r="3" /><circle cx="8" cy="13" r="3" />
+  </>,
+  ai: <>
+    <path d="M0 -36Q3 -4 35 0Q3 4 0 36Q-3 4 -35 0Q-3 -4 0 -36Z" fill="#aefdf4" fillOpacity=".75"/>
+    <path d="M23 -34Q24 -22 36 -21Q24 -20 23 -8Q22 -20 10 -21Q22 -22 23 -34Z" />
+  </>,
+};
+
 export default function ProductGlyph({ kind }: { kind: string }) {
-  return <svg viewBox="0 0 180 140" fill="none" aria-hidden="true" className="product-glyph">
-    <path d="M16 116H164M25 25H155" stroke="currentColor" opacity=".15" strokeDasharray="3 7" />
-    <circle cx="90" cy="70" r="53" stroke="currentColor" opacity=".18" /><circle cx="90" cy="70" r="64" stroke="currentColor" opacity=".1" />
-    {kind === 'document-management' ? <><rect x="58" y="29" width="58" height="80" rx="8" fill="currentColor" fillOpacity=".07" stroke="currentColor" /><path d="M74 49H100M74 62H100M74 75H91M109 86L120 97L140 73" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><rect x="45" y="39" width="6" height="59" rx="3" fill="currentColor" opacity=".2" /></> : kind === 'pos' ? <><rect x="43" y="31" width="94" height="64" rx="8" fill="currentColor" fillOpacity=".07" stroke="currentColor" /><path d="M77 95V110H103V95M61 110H119M55 47H82M55 57H73" stroke="currentColor" strokeLinecap="round" /><rect x="99" y="47" width="23" height="29" rx="4" stroke="currentColor" /><path d="M55 79H87" stroke="currentColor" strokeWidth="3" /></> : kind === 'payroll' ? <><rect x="48" y="35" width="84" height="72" rx="8" fill="currentColor" fillOpacity=".07" stroke="currentColor" /><circle cx="70" cy="57" r="8" stroke="currentColor" /><path d="M57 80C57 66 83 66 83 80M97 53H120M97 66H114M62 94H116" stroke="currentColor" strokeLinecap="round" /></> : kind === 'projects' ? <><rect x="42" y="34" width="96" height="73" rx="8" fill="currentColor" fillOpacity=".07" stroke="currentColor" /><path d="M60 54H90M77 72H116M61 90H101M68 45V98M103 45V98" stroke="currentColor" strokeLinecap="round" /><circle cx="90" cy="54" r="3" fill="currentColor" /><circle cx="116" cy="72" r="3" fill="currentColor" /></> : <><rect x="49" y="38" width="82" height="65" rx="15" fill="currentColor" fillOpacity=".07" stroke="currentColor" /><circle cx="74" cy="66" r="4" fill="currentColor" /><circle cx="106" cy="66" r="4" fill="currentColor" /><path d="M74 85H106M90 25V38M35 64H49M131 64H145" stroke="currentColor" strokeLinecap="round" /></>}
-    <circle cx="28" cy="70" r="3" fill="currentColor" opacity=".5" /><circle cx="151" cy="111" r="4" fill="currentColor" opacity=".4" />
+  const film = 'film-' + kind;
+  const rim = 'rim-' + kind;
+  return <svg viewBox="0 0 320 268" fill="none" aria-hidden="true" className="product-glyph">
+    <defs>
+      <linearGradient id={film} x1="0" x2="1" y1="0" y2="1">
+        <stop stopColor="#92ffe6" stopOpacity=".88" />
+        <stop offset=".35" stopColor="#16b3b0" stopOpacity=".58" />
+        <stop offset=".68" stopColor="#03566c" stopOpacity=".88" />
+        <stop offset="1" stopColor="#2db7ac" stopOpacity=".7" />
+      </linearGradient>
+      <linearGradient id={rim} x1="0" x2=".6" y1="0" y2="1">
+        <stop stopColor="#effffd" /><stop offset=".53" stopColor="#71efdc" /><stop offset="1" stopColor="#0d938c" />
+      </linearGradient>
+    </defs>
+    <g transform="translate(160 93)">
+      {[5,4,3,2,1,0].map(layer =>
+        <g key={layer} transform={`translate(0 ${layer*17}) scale(1 .55) rotate(-45)`}>
+          <rect x="-87" y="-87" width="174" height="174" rx="20" fill={`url(#${film})`} stroke={`url(#${rim})`} strokeWidth="2" opacity={1-layer*.135} />
+          <rect x="-79" y="-79" width="158" height="158" rx="15" stroke="#99fff2" opacity=".3" />
+          {!layer && <g stroke="#effffb" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" transform="scale(1.48)">{icons[kind]}</g>}
+        </g>)}
+    </g>
   </svg>;
 }
