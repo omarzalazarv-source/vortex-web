@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { isLocale, navigation } from "./lib/i18n";
+import { linkedInUrl } from "./lib/company";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -21,6 +22,7 @@ const organization = {
   "@context": "https://schema.org", "@type": "Organization",
   "@id": "https://www.vortexdynamics.es/#organization",
   name: "Vortex Dynamics IT Consulting", alternateName: "Vortex Dynamics",
+  sameAs: [linkedInUrl],
   url: "https://www.vortexdynamics.es/", logo: "https://www.vortexdynamics.es/icon.png",
   email: "direccion-proyectos@vortexdynamics.es", telephone: "+34951547626",
   description: "Consultoría, implantación e integración de soluciones del ecosistema Microsoft.",

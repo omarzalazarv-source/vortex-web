@@ -8,6 +8,11 @@
 .desktop>a{color:#d8e6e9}
 .desktop>a:hover,.footer a:hover{color:#8ce4cf}
 .tools{display:flex;align-items:center;gap:18px}
+.linkedin{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#d8e6e9;border-radius:8px;transition:background .2s,color .2s}
+.tools .linkedin{width:40px;justify-content:center;margin-right:-8px}
+.tools .linkedin:hover,.tools .linkedin:focus-visible{background:#79dbc416;color:#91eed7}
+.footer .linkedin{margin-top:16px;font-size:14px;font-weight:500;color:#91eed7}
+.footer .linkedin:hover span:first-of-type{text-decoration:underline;text-underline-offset:4px}
 .cta{display:flex;gap:18px;align-items:center;border:1px solid #c1e8e266;padding:12px 17px;border-radius:8px;color:#e3fcf4;font-size:13px;font-weight:550;white-space:nowrap;transition:background .2s,border-color .2s}
 .cta:hover{background:#79dbc416;border-color:#a6e9d8}
 .dropdown>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;color:#d8e6e9}
@@ -34,7 +39,7 @@
 .bottom{max-width:1320px;margin:64px auto 0;padding-top:25px;border-top:1px solid #ffffff14;display:flex;justify-content:space-between;font-size:12px;gap:20px}
 .bottom span{letter-spacing:.12em}
 
-@media(max-width:1220px){.bar{width:calc(100% - 64px);padding:18px 0;gap:16px}
+@media(max-width:1280px){.bar{width:calc(100% - 64px);padding:18px 0;gap:16px}
 .desktop{gap:16px;font-size:12px}
 .tools{gap:12px}
 .cta{padding:12px 14px;font-size:12px;gap:12px}
@@ -42,7 +47,7 @@
 .panel{width:680px}
 }
 
-@media(max-width:1030px){.desktop{display:none}
+@media(max-width:1080px){.desktop{display:none}
 .mobile{display:block}
 .mobile>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #badaca35;border-radius:6px}
 .mobile>summary>span{width:16px;height:1px;background:#cbe9df}
@@ -58,12 +63,13 @@
 .footerGrid{gap:36px}
 }
 
-@media(max-width:600px){.bar{width:calc(100% - 40px);padding:16px 0;gap:10px}
+@media(max-width:680px){.bar{width:calc(100% - 40px);padding:16px 0;gap:10px}
 .brand img{width:35px;height:35px}
 .brand{gap:8px}
 .brand span{font-size:10px;letter-spacing:.07em}
 .brand small{font-size:7px;letter-spacing:.2em}
 .tools{gap:9px}
+.tools .linkedin{margin-right:0}
 .cta{display:none}
 .footer{padding:55px 24px 24px}
 .footerGrid{grid-template-columns:1fr;gap:40px}
@@ -82,7 +88,7 @@
 
 @media(max-width:365px){.brand small{letter-spacing:.12em}
 .brand span{font-size:9px}
-.tools{gap:6px}
+.tools{gap:3px}
 .bar{width:calc(100% - 30px)}
 }
 
